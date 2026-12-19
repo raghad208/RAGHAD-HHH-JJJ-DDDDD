@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #f7f7f8;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f0f0f2;
+  --bg-input: #ffffff;
+  --border-subtle: #e2e2e6;
+  --border-strong: #c8c8cf;
+  --text-primary: #101014;
+  --text-secondary: #5a5a66;
+  --text-muted: #767682;
+  --accent-primary: #dc143c;
+  --accent-secondary: #b91c1c;
+  --accent-soft: rgba(220, 20, 60, 0.08);
+  --accent-border: rgba(220, 20, 60, 0.35);
+  --glow-soft: 0 0 0 1px rgba(220, 20, 60, 0.14);
+}
+
+.dark {
+  --bg-canvas: #050505;
+  --bg-surface: #111111;
+  --bg-elevated: #171717;
+  --bg-input: #0b0b0b;
+  --border-subtle: #242424;
+  --border-strong: #363636;
+  --text-primary: #ffffff;
+  --text-secondary: #999999;
+  --text-muted: #787878;
+  --accent-primary: #dc143c;
+  --accent-secondary: #ff3030;
+  --accent-soft: rgba(220, 20, 60, 0.12);
+  --accent-border: rgba(255, 48, 48, 0.42);
+  --glow-soft: 0 0 24px -10px rgba(220, 20, 60, 0.45);
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Outfit', system-ui, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-secondary);
+    outline-offset: 2px;
+  }
+}
+
+.font-size-compact {
+  font-size: 13px;
+}
+
+.font-size-default {
+  font-size: 14px;
+}
+
+.font-size-comfortable {
+  font-size: 15.5px;
+}
+
+.panel-glow-enabled .active-accent-panel {
+  border-color: var(--accent-border);
+  box-shadow: var(--glow-soft);
+}
+
+.accent-hairline {
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), transparent);
+  height: 1px;
+}
+
+/* Refined scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
